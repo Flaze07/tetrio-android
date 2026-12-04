@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    x:Class="TetrioMaui.ButtonConfigPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodel="clr-namespace:TetrioMaui.ViewModels"
+    xmlns:models="clr-namespace:TetrioMaui.Models"
+    x:DataType="viewmodel:ButtonConfigPageViewModel"
+    Title="ButtonConfigPage"
+    BackgroundColor="DarkSlateGray"
+>
+    <Grid>
+        <!-- <Button
+            Command="{Binding DisplayAppConfigCommand}"
+        >
+        </Button> -->
+        <AbsoluteLayout
+            BindableLayout.ItemsSource="{Binding LocalButtonConfigs}"
+        >
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="models:ButtonConfig">
+                    <Border
+                        BackgroundColor="{Binding Color}"
+                        Opacity="0.6"
+                        StrokeThickness="0"
+                        AbsoluteLayout.LayoutBounds="{Binding Bounds}"
+                    >
+                        <Border.GestureRecognizers>
+                            <PointerGestureRecognizer
+                                PointerMoved="OnPointerMoved"
+                            >
+                            </PointerGestureRecognizer>
+                        </Border.GestureRecognizers>
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </AbsoluteLayout>
+    </Grid>
+</ContentPage>

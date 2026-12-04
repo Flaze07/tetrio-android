@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using TetrioMaui.Models;
 
-namespace TetrioMaui.ViewModel;
+namespace TetrioMaui.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
@@ -67,5 +67,11 @@ public partial class MainViewModel : ObservableObject
         bool pressed = args.pressed;
         ButtonOpacity[index] = pressed ? 0.5f : 1f;
         OnPropertyChanged(nameof(CombinedButtons));
+    }
+    
+    [RelayCommand]
+    async Task StartGame()
+    {
+        await Shell.Current.GoToAsync($"{nameof(ButtonConfigPage)}");
     }
 }

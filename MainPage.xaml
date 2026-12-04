@@ -4,13 +4,46 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:controls="clr-namespace:TetrioMaui.Controls"
     x:Class="TetrioMaui.MainPage"
-    xmlns:viewmodel="clr-namespace:TetrioMaui.ViewModel"
+    xmlns:viewmodel="clr-namespace:TetrioMaui.ViewModels"
     x:DataType="viewmodel:MainViewModel"
     xmlns:models="clr-namespace:TetrioMaui.Models"
     Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False"
+    SafeAreaEdges="None"
+    BackgroundColor="DarkSlateGray"
 >
-
-    <Grid>
+    <StackLayout
+        Padding="10"
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        Spacing="5"
+    >
+        <Label
+            FontSize="24"
+            TextColor="Black"
+            FontAttributes="Bold"
+        >
+            TETR.IO MOBILE 
+        </Label>
+        <Button
+            Text="Start Game"
+            FontAttributes="Bold"
+            FontSize="16"
+            BackgroundColor="DimGray"
+            TextColor="Black"
+        >
+        </Button>
+        <Button
+            Text="Config"
+            FontAttributes="Bold"
+            FontSize="16"
+            BackgroundColor="DimGray"
+            TextColor="Black"
+            Command="{Binding StartGameCommand}"
+        >
+        </Button>
+    </StackLayout>
+    <!-- <Grid>
         <WebView 
             x:Name="TetrioWebView"
             Source="https://tetr.io"
@@ -43,6 +76,6 @@
                 </DataTemplate>
             </BindableLayout.ItemTemplate>
         </AbsoluteLayout>
-    </Grid>
+    </Grid> -->
 
 </ContentPage>

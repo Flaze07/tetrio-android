@@ -9,22 +9,13 @@ namespace TetrioMaui;
 [Activity(
     Theme = "@style/Maui.SplashTheme",
     MainLauncher = true,
-    LaunchMode = LaunchMode.SingleTop,
-    ScreenOrientation = ScreenOrientation.SensorLandscape,
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
 {
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
-        RequestedOrientation = ScreenOrientation.SensorLandscape;
-        HideNotificationBar();
-    }
-
-    protected override void OnResume()
-    {
-        base.OnResume();
-        HideNotificationBar();
+        EnableImmersiveMode();
     }
 
     public override void OnWindowFocusChanged(bool hasFocus)
@@ -32,38 +23,40 @@ public class MainActivity : MauiAppCompatActivity
         base.OnWindowFocusChanged(hasFocus);
         if (hasFocus)
         {
-            HideNotificationBar();
+            EnableImmersiveMode();
         }
     }
 
-    private void HideNotificationBar()
+    private void EnableImmersiveMode()
     {
-        if (Window == null) return;
+        if (Window is null) return;
 
-        // Ensure window fullscreen flags are set
-        Window.AddFlags(WindowManagerFlags.Fullscreen);
-        Window.ClearFlags(WindowManagerFlags.ForceNotFullscreen);
+        WindowCompat.SetDecorFitsSystemWindows(Window, false);
 
-        // Modern Android (API 30+) insets controller
-        if (Build.VERSION.SdkInt >= BuildVersionCodes.R)
+        if (Window.Attributes is not null && OperatingSystem.IsAndroidVersionAtLeast(28))
         {
-            WindowCompat.SetDecorFitsSystemWindows(Window, false);
-            var controller = WindowCompat.GetInsetsController(Window, Window.DecorView);
-            if (controller != null)
-            {
-                controller.Hide(WindowInsetsCompat.Type.StatusBars());
-                controller.SystemBarsBehavior = WindowInsetsControllerCompat.BehaviorShowTransientBarsBySwipe;
-            }
+            Window.Attributes.LayoutInDisplayCutoutMode = OperatingSystem.IsAndroidVersionAtLeast(30)
+                ? LayoutInDisplayCutoutMode.Always
+                : LayoutInDisplayCutoutMode.ShortEdges;
         }
-        else
+
+        // Prevent Android/MAUI from applying cutout padding to the root content view
+        ViewCompat.SetOnApplyWindowInsetsListener(Window.DecorView, new ZeroInsetsListener());
+
+        var controller = WindowCompat.GetInsetsController(Window, Window.DecorView);
+        if (controller is not null)
         {
-#pragma warning disable CS0618
-            Window.DecorView.SystemUiVisibility = (StatusBarVisibility)(
-                SystemUiFlags.Fullscreen |
-                SystemUiFlags.LayoutFullscreen |
-                SystemUiFlags.LayoutStable |
-                SystemUiFlags.ImmersiveSticky);
-#pragma warning restore CS0618
+            controller.Hide(WindowInsetsCompat.Type.SystemBars());
+            controller.SystemBarsBehavior = WindowInsetsControllerCompat.BehaviorShowTransientBarsBySwipe;
+        }
+    }
+
+    private sealed class ZeroInsetsListener : Java.Lang.Object, IOnApplyWindowInsetsListener
+    {
+        public WindowInsetsCompat? OnApplyWindowInsets(Android.Views.View? v, WindowInsetsCompat? insets)
+        {
+            v?.SetPadding(0, 0, 0, 0);
+            return WindowInsetsCompat.Consumed;
         }
     }
 }

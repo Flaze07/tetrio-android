@@ -5,7 +5,8 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Maui.LifecycleEvents;
 using TetrioMaui.Controls;
 using CommunityToolkit.Maui;
-using TetrioMaui.ViewModel;
+using TetrioMaui.ViewModels;
+using TetrioMaui.Models;
 
 namespace TetrioMaui;
 public static class MauiProgram
@@ -69,6 +70,7 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<MainPage>();
         builder.Services.AddSingleton<MainViewModel>();
+        builder.Services.AddSingleton<ButtonConfigPageViewModel>(); builder.Services.AddSingleton<AppConfig>();
 
         return builder.Build();
     }

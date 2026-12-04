@@ -4,7 +4,11 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:TetrioMaui"
-    Title="TetrioMaui">
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False"
+    Shell.TabBarIsVisible="False"
+    Title="TetrioMaui"
+>
 
     <ShellContent
         Title="Home"
