@@ -10,10 +10,6 @@
     BackgroundColor="DarkSlateGray"
 >
     <Grid>
-        <!-- <Button
-            Command="{Binding DisplayAppConfigCommand}"
-        >
-        </Button> -->
         <AbsoluteLayout
             BindableLayout.ItemsSource="{Binding LocalButtonConfigs}"
         >

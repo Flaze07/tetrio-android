@@ -70,7 +70,8 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<MainPage>();
         builder.Services.AddSingleton<MainViewModel>();
-        builder.Services.AddSingleton<ButtonConfigPageViewModel>(); builder.Services.AddSingleton<AppConfig>();
+        builder.Services.AddSingleton<ButtonConfigPageViewModel>(); 
+        builder.Services.AddSingleton<AppConfig>();
 
         return builder.Build();
     }

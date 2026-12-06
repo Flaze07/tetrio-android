@@ -13,21 +13,25 @@ public partial class MainViewModel : ObservableObject
         [
             new ButtonConfig
             {
+                Id="20",
                 X = 200,
                 Y = 200,
                 Width = 100,
                 Height = 100,
                 Color = Colors.Red,
                 IsTap = true,
+                Keycode = ""
             },
             new ButtonConfig
             {
+                Id="400",
                 X = 350,
                 Y = 200,
                 Width = 100,
                 Height = 100,
                 Color = Colors.Blue,
                 IsTap = false,
+                Keycode = "",
             },
         ];
 

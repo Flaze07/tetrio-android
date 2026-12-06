@@ -12,13 +12,15 @@ namespace TetrioMaui.ViewModels;
 public partial class ButtonConfigPageViewModel : ObservableObject
 {
     private ILogger<ButtonConfigPageViewModel> _logger;
-    private AppConfig _appConfig;
+    private AppConfig _ac;
     
     [ObservableProperty]
     List<ButtonConfig> localButtonConfigs = 
         [
             new ButtonConfig
             {
+                Id = "20",
+                Keycode = "",
                 X = 200,
                 Y = 200,
                 Width = 100,
@@ -28,6 +30,8 @@ public partial class ButtonConfigPageViewModel : ObservableObject
             },
             new ButtonConfig
             {
+                Id = "30",
+                Keycode = "",
                 X = 350,
                 Y = 200,
                 Width = 100,
@@ -36,27 +40,30 @@ public partial class ButtonConfigPageViewModel : ObservableObject
                 IsTap = false,
             },
         ];
-    
 
     public ButtonConfigPageViewModel(ILogger<ButtonConfigPageViewModel> logger, AppConfig appConfig)
     {
         _logger = logger;
-        _appConfig = appConfig;
+        _ac = appConfig;
+        localButtonConfigs = [.._ac.ButtonConfigs];
     }
 
     [RelayCommand]
-    void DisplayAppConfig()
-    {
-        _logger.LogInformation($"THESE ARE THE VALUES {string.Join(", ", _appConfig.ButtonConfigs)}");
-    }
-
-    [RelayCommand]
-    void UpdateButtonPosition((int index, double x, double y) update)
+    void UpdateButtonPosition((string index, double x, double y) update)
     {
         var (index, x, y) = update;
-        _logger.LogInformation($"{index} PRESSED");
-        LocalButtonConfigs[index].X = (float) x - (LocalButtonConfigs[index].Width / 2);
-        LocalButtonConfigs[index].Y = (float) y - (LocalButtonConfigs[index].Height / 2);;
+        for (int i = 0; i < LocalButtonConfigs.Count; ++i)
+        {
+            var temp = LocalButtonConfigs[i];
+            if (temp.Id != index)
+            {
+                continue;
+            }
+
+            temp.X = (float) x - (temp.Width / 2);
+            temp.Y = (float) y - (temp.Height / 2);
+            break;
+        }
     }
     
 }

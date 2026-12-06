@@ -7,7 +7,8 @@ public record ButtonConfig : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public float Id { get; set; }
+    public required string Id { get; set; }
+    public required string Keycode { get; set; }
 
     public float X
     {
