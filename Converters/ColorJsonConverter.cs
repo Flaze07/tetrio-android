@@ -1,6 +1,5 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Reflection;
 
 namespace TetrioMaui.Converter;
 
@@ -11,20 +10,26 @@ public class ColorJsonConverter : JsonConverter<Color>
         Type typeToConvert, 
         JsonSerializerOptions options)
     {
-        string? hex = reader.GetString();
-        if (string.IsNullOrEmpty(hex))
+        string? value = reader.GetString();
+        if (string.IsNullOrWhiteSpace(value))
         {
             return Colors.White;
         }
 
-        return Color.FromArgb(hex);
+        return Color.TryParse(value, out var color) ? color : Colors.White;
     }
 
     public override void Write(
         Utf8JsonWriter writer, 
-        Color value, 
+        Color? value, 
         JsonSerializerOptions options)
     {
+        if (value is null)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
         writer.WriteStringValue(value.ToArgbHex());
     }
 }

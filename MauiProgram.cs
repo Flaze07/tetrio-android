@@ -7,6 +7,8 @@ using TetrioMaui.Controls;
 using CommunityToolkit.Maui;
 using TetrioMaui.ViewModels;
 using TetrioMaui.Models;
+using TetrioMaui.Utilities;
+using TetrioMaui.Services;
 
 namespace TetrioMaui;
 public static class MauiProgram
@@ -72,6 +74,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<MainViewModel>();
         builder.Services.AddSingleton<ButtonConfigPageViewModel>(); 
         builder.Services.AddSingleton<AppConfig>();
+        builder.Services.AddSingleton<ButtonConfigConverter>();
+        builder.Services.AddSingleton<IToastService, ToastService>();
 
         return builder.Build();
     }

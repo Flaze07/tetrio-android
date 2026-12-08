@@ -6,6 +6,8 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.Logging;
 using TetrioMaui.Models;
+using TetrioMaui.Utilities;
+using TetrioMaui.Services;
 
 namespace TetrioMaui.ViewModels;
 
@@ -13,7 +15,9 @@ public partial class ButtonConfigPageViewModel : ObservableObject
 {
     private ILogger<ButtonConfigPageViewModel> _logger;
     private AppConfig _ac;
-    
+    private ButtonConfigConverter _jsonConverter;
+    private IToastService _toastService;
+
     [ObservableProperty]
     List<ButtonConfig> localButtonConfigs = 
         [
@@ -41,11 +45,18 @@ public partial class ButtonConfigPageViewModel : ObservableObject
             },
         ];
 
-    public ButtonConfigPageViewModel(ILogger<ButtonConfigPageViewModel> logger, AppConfig appConfig)
-    {
+    public ButtonConfigPageViewModel(
+        ILogger<ButtonConfigPageViewModel> logger, 
+        AppConfig appConfig, 
+        ButtonConfigConverter jsonConverter, 
+        IToastService toastService
+    ) {
         _logger = logger;
         _ac = appConfig;
         localButtonConfigs = [.._ac.ButtonConfigs];
+        _jsonConverter = jsonConverter;
+        _toastService = toastService;
+        
     }
 
     [RelayCommand]
@@ -60,10 +71,23 @@ public partial class ButtonConfigPageViewModel : ObservableObject
                 continue;
             }
 
-            temp.X = (float) x - (temp.Width / 2);
-            temp.Y = (float) y - (temp.Height / 2);
+            temp.X = (float) x;
+            temp.Y = (float) y;
             break;
         }
+    }
+    
+    [RelayCommand]
+    void SaveButtonPosition()
+    {
+        List<ButtonConfigJson> temp = new();
+        foreach(var btn in LocalButtonConfigs)
+        {
+            temp.Add(ButtonConfigJson.FromButtonConfig(btn));
+        }
+        string convertedConfig = _jsonConverter.ButtonConfigsToJson(temp);
+        Preferences.Set("ButtonConfig", convertedConfig);
+        _toastService.ShowToast("Saved Button");
     }
     
 }

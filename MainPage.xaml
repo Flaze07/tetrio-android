@@ -29,19 +29,17 @@
             Text="Start Game"
             FontAttributes="Bold"
             FontSize="16"
-            BackgroundColor="DimGray"
+            BackgroundColor="LightSlateGray"
             TextColor="Black"
-        >
-        </Button>
+        />
         <Button
             Text="Config"
             FontAttributes="Bold"
             FontSize="16"
-            BackgroundColor="DimGray"
+            BackgroundColor="LightSlateGray"
             TextColor="Black"
             Command="{Binding StartGameCommand}"
-        >
-        </Button>
+        />
     </StackLayout>
     <!-- <Grid>
         <WebView 

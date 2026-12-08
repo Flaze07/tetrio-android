@@ -9,7 +9,26 @@
     Title="ButtonConfigPage"
     BackgroundColor="DarkSlateGray"
 >
-    <Grid>
+    <Grid
+        HorizontalOptions="Fill"
+        VerticalOptions="Fill"
+    >
+        <Grid
+            RowDefinitions="auto"
+            ColumnDefinitions="auto"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            Padding="15, 15"
+        >
+            <Button
+                Grid.Row="0"
+                Grid.Column="0"
+                Text="Save"
+                Command="{Binding SaveButtonPositionCommand}"
+                VerticalOptions="Start"
+                HorizontalOptions="Start"
+            />
+        </Grid>
         <AbsoluteLayout
             BindableLayout.ItemsSource="{Binding LocalButtonConfigs}"
         >
@@ -23,7 +42,9 @@
                     >
                         <Border.GestureRecognizers>
                             <PointerGestureRecognizer
+                                PointerPressed="OnPointerPressed"
                                 PointerMoved="OnPointerMoved"
+                                PointerReleased="OnPointerReleased"
                             >
                             </PointerGestureRecognizer>
                         </Border.GestureRecognizers>
