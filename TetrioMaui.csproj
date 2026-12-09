@@ -94,6 +94,7 @@
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" Version="16.0.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="IconFont.Maui.MaterialDesignIcons" Version="1.1.0" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />

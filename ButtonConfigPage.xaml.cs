@@ -27,6 +27,7 @@ public partial class ButtonConfigPage : ContentPage
             if (pos is not null)
             {
                 _touchOffsets[config.Id] = pos.Value;
+                _vm.SelectButtonCommand.Execute(config.Id);
             }
         }
     }

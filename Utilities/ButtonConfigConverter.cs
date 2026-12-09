@@ -19,11 +19,18 @@ public class ButtonConfigConverter
         };
     }
 
-    public (List<ButtonConfigJson>, bool) JsonToButtonConfigs(string input)
+    public (List<ButtonConfig>, bool) JsonToButtonConfigs(string input)
     {
         try
         {
-            return (JsonSerializer.Deserialize<List<ButtonConfigJson>>(input, _jsonOptions) ?? [], true);
+            var result = new List<ButtonConfig>();
+            var temp = JsonSerializer.Deserialize<List<ButtonConfigJson>>(input, _jsonOptions) ?? [];
+            foreach (var button in temp)
+            {
+                result.Add(button.ToButtonConfig());
+            }
+
+            return (result, true);
         }
         catch(JsonException)
         {

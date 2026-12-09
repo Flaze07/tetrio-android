@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:viewmodel="clr-namespace:TetrioMaui.ViewModels"
     xmlns:models="clr-namespace:TetrioMaui.Models"
+    xmlns:icons="clr-namespace:IconFont.Maui.MaterialDesignIcons;assembly=IconFont.Maui.MaterialDesignIcons"
     x:DataType="viewmodel:ButtonConfigPageViewModel"
     Title="ButtonConfigPage"
     BackgroundColor="DarkSlateGray"
@@ -15,10 +16,11 @@
     >
         <Grid
             RowDefinitions="auto"
-            ColumnDefinitions="auto"
+            ColumnDefinitions="auto, auto, auto, auto"
             HorizontalOptions="Fill"
             VerticalOptions="Fill"
             Padding="15, 15"
+            ColumnSpacing="20"
         >
             <Button
                 Grid.Row="0"
@@ -27,7 +29,41 @@
                 Command="{Binding SaveButtonPositionCommand}"
                 VerticalOptions="Start"
                 HorizontalOptions="Start"
+                BackgroundColor="Plum"
             />
+            <Button 
+                Grid.Row="0"
+                Grid.Column="1"
+                Text="Add"
+                VerticalOptions="Start"
+                HorizontalOptions="Start"
+                BackgroundColor="Plum"
+            />
+            <Button 
+                Grid.Row="0"
+                Grid.Column="2"
+                Text="Reset"
+                VerticalOptions="Start"
+                HorizontalOptions="Start"
+                Command="{Binding ResetButtonCommand}"
+                BackgroundColor="Plum"
+            />
+            <Border
+                Grid.Row="0"
+                Grid.Column="3"
+                BackgroundColor="Plum"
+                StrokeShape="RoundRectangle 12"
+                MinimumWidthRequest="150"
+            >
+                <Picker
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    ItemsSource="{Binding ActionOptions}"
+                    SelectedItem="{Binding CurrentAction, Mode=TwoWay}"
+                    IsVisible="{Binding ShowIndividualOptions}"
+                    TextColor="Black"
+                />
+            </Border>
         </Grid>
         <AbsoluteLayout
             BindableLayout.ItemsSource="{Binding LocalButtonConfigs}"
@@ -40,6 +76,14 @@
                         StrokeThickness="0"
                         AbsoluteLayout.LayoutBounds="{Binding Bounds}"
                     >
+                        <Label 
+                            Text="{Binding Icon}"
+                            FontFamily="{x:Static icons:MaterialDesignIconsOutlinedRegular.FontFamily}"
+                            FontSize="32"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"
+                        />
                         <Border.GestureRecognizers>
                             <PointerGestureRecognizer
                                 PointerPressed="OnPointerPressed"

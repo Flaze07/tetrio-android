@@ -9,6 +9,8 @@ using TetrioMaui.ViewModels;
 using TetrioMaui.Models;
 using TetrioMaui.Utilities;
 using TetrioMaui.Services;
+using System.Text;
+using IconFont.Maui.MaterialDesignIcons;
 
 namespace TetrioMaui;
 public static class MauiProgram
@@ -56,7 +58,7 @@ public static class MauiProgram
         {
             fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
             fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-        });
+        }).UseMaterialDesignIcons();
 #if DEBUG
         builder.Logging.ClearProviders();
         builder.Logging.AddDebug();
@@ -76,6 +78,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<AppConfig>();
         builder.Services.AddSingleton<ButtonConfigConverter>();
         builder.Services.AddSingleton<IToastService, ToastService>();
+        builder.Services.AddSingleton<IDialogService, DialogService>();
 
         return builder.Build();
     }
