@@ -6,5 +6,6 @@ public partial class AppShell : Shell
 	{
 		InitializeComponent();
 		Routing.RegisterRoute(nameof(ButtonConfigPage), typeof(ButtonConfigPage));
+        Routing.RegisterRoute(nameof(GamePage), typeof(GamePage));
 	}
 }

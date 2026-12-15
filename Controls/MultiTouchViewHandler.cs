@@ -104,7 +104,7 @@ public partial class MultiTouchViewHandler : ViewHandler<IMultiTouchView, Platfo
     {
         foreach(var (index, config) in _buttonConfigs.Index())
         {
-            if (config.IsTap) continue;
+            if (config.HoverTrigger) continue;
 
             var touched = false;
             for (int i = 0; i < motionEvent.PointerCount; ++i)
@@ -164,7 +164,7 @@ public partial class MultiTouchViewHandler : ViewHandler<IMultiTouchView, Platfo
 
             bool inButton = CheckPointerInButton(mauiX, mauiY, config);
 
-            if (config.IsTap)
+            if (config.HoverTrigger)
             {
                 if (inButton)
                 {
@@ -214,7 +214,7 @@ public partial class MultiTouchViewHandler : ViewHandler<IMultiTouchView, Platfo
 
         foreach(var (index, config) in _buttonConfigs.Index())
         {
-            if (config.IsTap)
+            if (config.HoverTrigger)
             {
                 var state = _buttonState[index];
                 switch (state)

@@ -49,6 +49,8 @@ public partial class ButtonConfigPageViewModel : ObservableObject
 
     [ObservableProperty]
     string currentAction = "empty";
+    [ObservableProperty]
+    bool currentIsTap;
 
     public ButtonConfigPageViewModel(
         ILogger<ButtonConfigPageViewModel> logger, 
@@ -137,6 +139,7 @@ public partial class ButtonConfigPageViewModel : ObservableObject
         string convertedConfig = _jsonConverter.ButtonConfigsToJson(temp);
         Preferences.Set("ButtonConfig", convertedConfig);
         _toastService.ShowToast("Saved Button");
+        _ac.ButtonConfigs= [..LocalButtonConfigs];
     }
     
     [RelayCommand]

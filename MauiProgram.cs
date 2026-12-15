@@ -74,6 +74,8 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<MainPage>();
         builder.Services.AddSingleton<MainViewModel>();
+        builder.Services.AddTransient<GamePage>();
+        builder.Services.AddTransient<GamePageViewModel>();
         builder.Services.AddSingleton<ButtonConfigPageViewModel>(); 
         builder.Services.AddSingleton<AppConfig>();
         builder.Services.AddSingleton<ButtonConfigConverter>();

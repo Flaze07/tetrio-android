@@ -19,7 +19,7 @@ public partial class MainViewModel : ObservableObject
                 Width = 100,
                 Height = 100,
                 Color = Colors.Red,
-                IsTap = true,
+                HoverTrigger = true,
                 Keycode = ""
             },
             new ButtonConfig
@@ -30,7 +30,7 @@ public partial class MainViewModel : ObservableObject
                 Width = 100,
                 Height = 100,
                 Color = Colors.Blue,
-                IsTap = false,
+                HoverTrigger = false,
                 Keycode = "",
             },
         ];
@@ -75,6 +75,12 @@ public partial class MainViewModel : ObservableObject
     
     [RelayCommand]
     async Task StartGame()
+    {
+        await Shell.Current.GoToAsync($"{nameof(GamePage)}");
+    }
+
+    [RelayCommand]
+    async Task Config()
     {
         await Shell.Current.GoToAsync($"{nameof(ButtonConfigPage)}");
     }

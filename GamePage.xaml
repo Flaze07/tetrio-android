@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    x:Class="TetrioMaui.GamePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:TetrioMaui.Controls"
+    xmlns:models="clr-namespace:TetrioMaui.Models"
+    xmlns:viewmodel="clr-namespace:TetrioMaui.ViewModels"
+    xmlns:icons="clr-namespace:IconFont.Maui.MaterialDesignIcons;assembly=IconFont.Maui.MaterialDesignIcons"
+    Title="GamePage"
+    x:DataType="viewmodel:GamePageViewModel"
+>
+    <Grid>
+        <WebView 
+            x:Name="TetrioWebView"
+            Source="https://tetr.io"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+        />
+        <AbsoluteLayout>
+            <controls:MultiTouchView
+                UnderlyingView="{x:Reference TetrioWebView}"
+                UpdateButtonCommand="{Binding UpdateButtonCommand}"
+                MultiTouchCommand="{Binding MultiTouchCommand}"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                ButtonConfigs="{Binding ButtonsConfig}"
+            />
+        </AbsoluteLayout>
+        <AbsoluteLayout
+            BindableLayout.ItemsSource="{Binding Buttons}"
+            InputTransparent="True"
+            CascadeInputTransparent="True"
+        >
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="models:ButtonVisualState">
+                    <Border
+                        BackgroundColor="{Binding Config.Color}"
+                        Opacity="{Binding Opacity}"
+                        AbsoluteLayout.LayoutBounds="{Binding Config.Bounds}"
+                    >
+                        <Label 
+                                Text="{Binding Config.Icon}"
+                                FontFamily="{x:Static icons:MaterialDesignIconsOutlinedRegular.FontFamily}"
+                                FontSize="32"
+                                TextColor="Black"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                        />
+                    </Border>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </AbsoluteLayout>
+    </Grid>
+</ContentPage>

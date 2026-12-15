@@ -24,6 +24,8 @@ public class ButtonConfigJson
     public required ButtonConfigJsonVector2 Position { get; set; }
     [JsonPropertyName("size")]
     public required ButtonConfigJsonVector2 Size { get; set; }
+    [JsonPropertyName("istap")]
+    public bool HoverTrigger {get; set; } = true;
     
     public ButtonConfig ToButtonConfig()
     {
@@ -46,6 +48,7 @@ public class ButtonConfigJson
             Id = other.Id,
             Color = other.Color,
             Keycode = other.Keycode,
+            HoverTrigger = other.HoverTrigger,
             Position = new()
             {
                 X = other.X,

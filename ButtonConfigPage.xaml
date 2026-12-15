@@ -54,15 +54,28 @@
                 BackgroundColor="Plum"
                 StrokeShape="RoundRectangle 12"
                 MinimumWidthRequest="150"
+                IsVisible="{Binding ShowIndividualOptions}"
             >
-                <Picker
-                    HorizontalOptions="Center"
-                    HorizontalTextAlignment="Center"
-                    ItemsSource="{Binding ActionOptions}"
-                    SelectedItem="{Binding CurrentAction, Mode=TwoWay}"
-                    IsVisible="{Binding ShowIndividualOptions}"
-                    TextColor="Black"
-                />
+                <Grid> 
+                    <Picker
+                        HorizontalOptions="Fill"
+                        HorizontalTextAlignment="Center"
+                        ItemsSource="{Binding ActionOptions}"
+                        SelectedItem="{Binding CurrentAction, Mode=TwoWay}"
+                        TextColor="Transparent"
+                    />
+                    <Label
+                        Text="{Binding CurrentAction}"
+                        FontFamily="OpenSansRegular"
+                        FontSize="14"
+                        TextColor="Black"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"
+                        InputTransparent="True"
+                    />
+                </Grid>
             </Border>
         </Grid>
         <AbsoluteLayout
@@ -72,7 +85,7 @@
                 <DataTemplate x:DataType="models:ButtonConfig">
                     <Border
                         BackgroundColor="{Binding Color}"
-                        Opacity="0.6"
+                        Opacity="1"
                         StrokeThickness="0"
                         AbsoluteLayout.LayoutBounds="{Binding Bounds}"
                     >

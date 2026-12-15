@@ -31,6 +31,7 @@
             FontSize="16"
             BackgroundColor="LightSlateGray"
             TextColor="Black"
+            Command="{Binding StartGameCommand}"
         />
         <Button
             Text="Config"
@@ -38,7 +39,7 @@
             FontSize="16"
             BackgroundColor="LightSlateGray"
             TextColor="Black"
-            Command="{Binding StartGameCommand}"
+            Command="{Binding ConfigCommand}"
         />
     </StackLayout>
     <!-- <Grid>
