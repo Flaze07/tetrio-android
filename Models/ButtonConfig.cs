@@ -47,7 +47,7 @@ public record ButtonConfig : INotifyPropertyChanged
         set => SetBoundsProperty(ref field, Math.Max(0, value));
     }
 
-    public bool HoverTrigger
+    public bool TapTrigger
     {
         get;
         set

@@ -19,7 +19,7 @@ public partial class MainViewModel : ObservableObject
                 Width = 100,
                 Height = 100,
                 Color = Colors.Red,
-                HoverTrigger = true,
+                TapTrigger = true,
                 Keycode = ""
             },
             new ButtonConfig
@@ -30,7 +30,7 @@ public partial class MainViewModel : ObservableObject
                 Width = 100,
                 Height = 100,
                 Color = Colors.Blue,
-                HoverTrigger = false,
+                TapTrigger = false,
                 Keycode = "",
             },
         ];

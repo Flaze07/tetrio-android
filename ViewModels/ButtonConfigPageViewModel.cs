@@ -78,6 +78,7 @@ public partial class ButtonConfigPageViewModel : ObservableObject
             return;
         }
         CurrentAction = temp.ActionName;
+        CurrentIsTap = temp.TapTrigger;
     }
 
     partial void OnCurrentActionChanged(string value)
@@ -156,5 +157,13 @@ public partial class ButtonConfigPageViewModel : ObservableObject
             return;
         }
         LocalButtonConfigs = defaultButtonConfig;
+    }
+
+    [RelayCommand]
+    void ModifyTapTrigger()
+    {
+        CurrentIsTap = !CurrentIsTap;
+        ButtonConfig? temp = LocalButtonConfigs.Find(e => e.Id == chosenId);
+        temp?.TapTrigger = CurrentIsTap;
     }
 }

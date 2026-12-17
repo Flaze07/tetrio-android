@@ -16,7 +16,7 @@
     >
         <Grid
             RowDefinitions="auto"
-            ColumnDefinitions="auto, auto, auto, auto"
+            ColumnDefinitions="auto, auto, auto, auto, auto, auto, auto"
             HorizontalOptions="Fill"
             VerticalOptions="Fill"
             Padding="15, 15"
@@ -77,6 +77,37 @@
                     />
                 </Grid>
             </Border>
+            <Grid
+                RowDefinitions="auto"
+                ColumnDefinitions="auto, auto"
+                Grid.Row="0"
+                Grid.Column="4"
+                IsVisible="{Binding ShowIndividualOptions}"
+                BackgroundColor="Plum"
+            >
+                <CheckBox
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    IsEnabled="False"
+                    IsChecked="{Binding CurrentIsTap}"
+                />
+                <Label 
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Text="Tap To Trigger"
+                    VerticalOptions="Center"
+                    TextColor="Black"
+                    Margin="0, 0, 10, 0"
+                />
+                <Button
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    BackgroundColor="Transparent"
+                    Command="{Binding ModifyTapTriggerCommand}"
+                />
+            </Grid>
         </Grid>
         <AbsoluteLayout
             BindableLayout.ItemsSource="{Binding LocalButtonConfigs}"

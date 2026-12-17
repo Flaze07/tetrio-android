@@ -48,7 +48,7 @@ public class ButtonConfigJson
             Id = other.Id,
             Color = other.Color,
             Keycode = other.Keycode,
-            HoverTrigger = other.HoverTrigger,
+            HoverTrigger = other.TapTrigger,
             Position = new()
             {
                 X = other.X,
