@@ -210,8 +210,6 @@ public partial class MultiTouchViewHandler : ViewHandler<IMultiTouchView, Platfo
         MotionEvent.PointerCoords liftedCoord = new();
         motionEvent.GetPointerCoords(liftedIndex, liftedCoord);
 
-        VirtualView.OnMultiTouchEvent($"PointerID: {liftedPointerId}");
-
         foreach(var (index, config) in _buttonConfigs.Index())
         {
             if (config.HoverTrigger)
@@ -220,7 +218,6 @@ public partial class MultiTouchViewHandler : ViewHandler<IMultiTouchView, Platfo
                 switch (state)
                 {
                     case PressStatus.PressedTap(var motionId):
-                        VirtualView.OnMultiTouchEvent($"ALL THE MOTIONS {string.Join(" ", motionId)}");
                         motionId.RemoveAll(n => n == liftedPointerId);
                         if (motionId.Count == 0)
                         {

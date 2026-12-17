@@ -9,5 +9,6 @@ public partial class GamePage : ContentPage
     {
         InitializeComponent();
         BindingContext = vm;
+        vm.WebViewControl = TetrioWebView;
     }
 }
