@@ -10,14 +10,21 @@
     Title="GamePage"
     x:DataType="viewmodel:GamePageViewModel"
 >
-    <Grid>
+    <Grid
+        RowDefinitions="auto, auto, auto"
+        ColumnDefinitions="auto, auto, auto"
+    >
         <WebView 
+            Grid.Row="0"
+            Grid.Column="0"
             x:Name="TetrioWebView"
             Source="https://tetr.io"
             HorizontalOptions="Fill"
             VerticalOptions="Fill"
         />
-        <AbsoluteLayout>
+        <AbsoluteLayout
+            IsEnabled="{Binding ShowButtons}"
+        >
             <controls:MultiTouchView
                 UnderlyingView="{x:Reference TetrioWebView}"
                 UpdateButtonCommand="{Binding UpdateButtonCommand}"
@@ -31,6 +38,7 @@
             BindableLayout.ItemsSource="{Binding Buttons}"
             InputTransparent="True"
             CascadeInputTransparent="True"
+            IsEnabled="{Binding ShowButtons}"
         >
             <BindableLayout.ItemTemplate>
                 <DataTemplate x:DataType="models:ButtonVisualState">

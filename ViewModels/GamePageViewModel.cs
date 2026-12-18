@@ -18,7 +18,7 @@ public partial class GamePageViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Buttons))]
     List<float> buttonsOpacity = [];
-
+    
     public List<ButtonVisualState> Buttons =>
         ButtonsConfig
             .Zip(ButtonsOpacity, (config, opacity) => new ButtonVisualState
@@ -28,12 +28,16 @@ public partial class GamePageViewModel : ObservableObject
             })
             .ToList();
 
+    [ObservableProperty]
+    bool showButtons;
+
     public GamePageViewModel(AppConfig ac)
     {
         _ac = ac;
         ButtonsConfig = [.._ac.ButtonConfigs];
         ButtonsOpacity = [.. Enumerable.Repeat(0.7f, buttonsConfig.Count)];
         OnPropertyChanged(nameof(Buttons));
+        ShowButtons = true;
     }
 
     [RelayCommand]
