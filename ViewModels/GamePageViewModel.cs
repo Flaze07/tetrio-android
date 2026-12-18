@@ -101,4 +101,10 @@ public partial class GamePageViewModel : ObservableObject
             cancelable = true
         });
     }
+
+    [RelayCommand]
+    void ModifyButtonDisplay()
+    {
+        ShowButtons = !ShowButtons;
+    }
 }
