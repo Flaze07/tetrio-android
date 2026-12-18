@@ -15,3 +15,5 @@ makefile
 .expo/
 node_modules
 expo-env.d.ts
+
+*.keystore
