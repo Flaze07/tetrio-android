@@ -1,0 +1,34 @@
+{
+  "name": "tetrio-rn",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-community/slider": "5.2.1",
+    "@react-native-picker/picker": "2.11.4",
+    "expo": "~58.1.5",
+    "expo-clipboard": "~58.0.4",
+    "expo-dev-client": "~58.0.23",
+    "expo-document-picker": "~58.0.5",
+    "expo-file-system": "~58.0.18",
+    "expo-navigation-bar": "~58.0.4",
+    "expo-screen-orientation": "~58.0.4",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-toast-message": "^2.5.3",
+    "react-native-webview": "14.0.1",
+    "twrnc": "^4.16.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "private": true
+}
