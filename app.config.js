@@ -1,5 +1,5 @@
 import config from "./app.json"
-const IS_DEV = process.env.APP_VARIANT === "development";
+const IS_DEV = process.env.APP_VARIANT !== "production";
 
 export default {
   ...config.expo,
