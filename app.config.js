@@ -5,6 +5,10 @@ export default {
   ...config.expo,
   name: IS_DEV ? 'TetrioRN-Dev' : 'TetrioRN',
   slug: 'tetrio-rn',
+  plugins: [
+    ...(config.expo.plugins ?? []),
+    "expo-status-bar"
+  ],
   android: {
     ...config.expo.android,
     package: IS_DEV
