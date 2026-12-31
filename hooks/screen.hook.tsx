@@ -1,6 +1,6 @@
 import { ScreenAtom } from "@/atoms/screen.atom"
-import { GameScreen } from "@/screens/GameScreen/game-screen"
-import { HomeScreen } from "@/screens/HomeScreen/home-screen"
+import { GameScreen } from "@/screens/GameScreen/GameScreen"
+import { HomeScreen } from "@/screens/HomeScreen/HomeScreen"
 import { Screen } from "@/types/screent.type"
 import { useAtom } from "jotai"
 

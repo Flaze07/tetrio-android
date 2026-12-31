@@ -7,7 +7,8 @@ export default {
   slug: 'tetrio-rn',
   plugins: [
     ...(config.expo.plugins ?? []),
-    "expo-status-bar"
+    "expo-status-bar",
+    "expo-sqlite"
   ],
   android: {
     ...config.expo.android,

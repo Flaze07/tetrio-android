@@ -4,12 +4,13 @@ import * as NavigationBar from "expo-navigation-bar";
 
 import { StyleSheet, Text, View } from 'react-native';
 
-import { HomeScreen } from './screens/HomeScreen/home-screen';
+import { HomeScreen } from './screens/HomeScreen/HomeScreen';
 import { useEffect, useState } from 'react';
 import { Screen } from './types/screent.type';
 import { useScreen, SCREEN } from './hooks/screen.hook';
 
 import './global.css'
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 export default function App() {
 
@@ -41,12 +42,14 @@ export default function App() {
   }, [])
 
   return (
+    <GestureHandlerRootView>
       <View
         className="w-screen h-screen"
       >
         {SCREEN[screen]}
         <StatusBar hidden />
       </View>
+    </GestureHandlerRootView>
   );
 }
 
