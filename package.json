@@ -6,6 +6,7 @@
     "@expo/vector-icons": "^15.0.2",
     "@react-native-community/slider": "5.2.1",
     "@react-native-picker/picker": "2.11.4",
+    "@react-navigation/native-stack": "^7.22.0",
     "expo": "~58.1.5",
     "expo-clipboard": "~58.0.4",
     "expo-dev-client": "~58.0.23",
@@ -20,11 +21,13 @@
     "react-native": "0.88.2",
     "react-native-gesture-handler": "^3.5.2",
     "react-native-toast-message": "^2.5.3",
-    "react-native-webview": "^14.0.1",
+    "react-native-webview": "^17.2.0",
     "tailwindcss": "^4.3.5",
     "uniwind": "^1.14.1"
   },
   "devDependencies": {
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -33,7 +36,8 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "build:dev": "npx eas build --profile development --platform android --local",
-    "build": "npx eas build --profile production --platform android --local"
+    "build": "npx eas build --profile production --platform android --local",
+    "lint": "expo lint"
   },
   "private": true
 }

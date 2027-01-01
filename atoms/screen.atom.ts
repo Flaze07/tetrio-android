@@ -1,3 +1,3 @@
 import { atom } from "jotai";
 
-export const ScreenAtom = atom<string>("Game");
+export const ScreenAtom = atom<string>("ButtonConfig");

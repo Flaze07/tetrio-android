@@ -66,7 +66,11 @@ For work on Expo apps or Expo Services, start with the `expo-overview` skill. If
 
 ## Package skills
 
-No package skills are available.
+Before using or modifying a package listed below, read its relevant skill for package-specific guidance.
+
+| Package | Skill | Read |
+| --- | --- | --- |
+| expo-sqlite | expo-sqlite | [node_modules/expo-sqlite/skills/expo-sqlite/SKILL.md](node_modules/expo-sqlite/skills/expo-sqlite/SKILL.md) |
 
 Run `npx @expo/agent-cli skills:sync` after changing dependencies to refresh this index. Run `npx @expo/agent-cli skills:list` to see available package skills.
 

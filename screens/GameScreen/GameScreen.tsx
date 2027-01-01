@@ -1,10 +1,11 @@
 import { View } from "react-native"
 import { WebView } from "react-native-webview";
 import { GestureHandlerRootView, GestureDetector, useManualGesture, TouchData } from "react-native-gesture-handler";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ButtonData, ButtonState } from "@/types/button.type";
 import { GameButton } from "@/components/GameButton";
 import { checkInBound } from "@/utils/checkInBound";
+import { useControl } from "@/hooks/control.hook";
 
 const checkButtonBound = (touch: TouchData, button: ButtonData): boolean => {
   return checkInBound(
@@ -17,44 +18,13 @@ const checkButtonBound = (touch: TouchData, button: ButtonData): boolean => {
   );
 }
 
-interface Props {
-  buttons: ButtonData[];
-}
+export const GameScreen = () => {
 
-export const GameScreen = (props: Props) => {
+  const {
+    buttons
+  } = useControl();
 
-  const buttons: ButtonData[] = [
-    {
-      id: "1",
-      position: {
-        x: 250,
-        y: 200 
-      },
-      color: "emerald",
-      keycode: "",
-      size: {
-        x: 200,
-        y: 200, 
-      },
-      opacity: 1,
-      mode: "TAP"
-    },
-    {
-      id: "2",
-      position: {
-        x: 50,
-        y: 10, 
-      },
-      color: "slate",
-      keycode: "",
-      size: {
-        x: 200,
-        y: 200 
-      },
-      opacity: 1,
-      mode: "SLIDE"
-    }
-  ];
+  const webviewRef = useRef<WebView>(null);
 
   const [buttonState, setButtonState] = useState<Map<string, ButtonState>>(new Map());
 
@@ -217,6 +187,7 @@ export const GameScreen = (props: Props) => {
   return (
     <GestureDetector gesture={gesture}>
       <WebView 
+        ref={webviewRef}
         source={{
           uri: "https://tetr.io"
         }}
@@ -227,6 +198,7 @@ export const GameScreen = (props: Props) => {
             key={button.id}
             buttonData={button}
             pressed={buttonState.get(button.id)?.type !== "Off"}
+            webview={webviewRef}
           />
         )
       }

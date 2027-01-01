@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import * as ScreenOrientation  from "expo-screen-orientation";
 import * as NavigationBar from "expo-navigation-bar";
+import * as DevClient from "expo-dev-client";
 
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -19,6 +20,8 @@ export default function App() {
   } = useScreen();
 
   const [barVisibility, setBarVisibility] = useState<NavigationBar.NavigationBarVisibility>();
+
+  DevClient.setToolsButtonVisible(false);
 
   useEffect(() => {
     (async () => {
