@@ -1,5 +1,6 @@
 import { COLOR_NAME_TO_CLASS, TAILWIND_COLORS } from "@/constants/color.constant";
 import { CONTROL_VALUE, CONTROLS_ELEMENT } from "@/constants/controls.constant";
+import { useGameSettings } from "@/hooks/gameSettings.hook";
 import { ButtonData } from "@/types/button.type"
 import { RefObject, useEffect, useState } from "react";
 import { View } from "react-native"
@@ -19,6 +20,10 @@ export const GameButton = (props: Props) => {
     webview,
   } = props;
 
+  const {
+    settings,
+  } = useGameSettings();
+
   const [firstRun, setFirstRun] = useState<boolean>(true);
 
   useEffect(() => {
@@ -28,13 +33,20 @@ export const GameButton = (props: Props) => {
     }
 
     const keyEvent = pressed ? "keydown" : "keyup";
-    const keyEventOptions = (code: CONTROL_VALUE) => `{ bubbles: true, code: '${code}' }`;
-    
+    const keyEventOptions = (code: CONTROL_VALUE) =>
+      code === "ENTER"
+        ? "{ bubbles: true, cancelable: true, key: 'Enter', code: 'Enter', keyCode: 13, which: 13 }"
+        : `{ bubbles: true, code: '${code}' }`;
+    const targetElement =
+      buttonData.keycode === "ENTER"
+        ? "(document.activeElement || document.body)"
+        : "document.body";
+
     webview.current?.injectJavaScript(`
       (function() {
-        document.body.dispatchEvent(
+        ${targetElement}.dispatchEvent(
           new KeyboardEvent("${keyEvent}", ${keyEventOptions(buttonData.keycode)})
-        )
+        );
       })();
       true;
     `);
@@ -51,7 +63,7 @@ export const GameButton = (props: Props) => {
           { translateX: buttonData.position.x },
           { translateY: buttonData.position.y },
         ],
-        opacity: pressed ? 0.2 : buttonData.opacity,
+        opacity: pressed ? 0.2 : settings.opacity,
       }}
     >
       {CONTROLS_ELEMENT[buttonData.keycode]}

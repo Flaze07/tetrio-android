@@ -1,4 +1,4 @@
-import { View } from "react-native"
+import { TouchableOpacity, View } from "react-native"
 import { WebView } from "react-native-webview";
 import { GestureHandlerRootView, GestureDetector, useManualGesture, TouchData } from "react-native-gesture-handler";
 import { useEffect, useRef, useState } from "react";
@@ -6,6 +6,7 @@ import { ButtonData, ButtonState } from "@/types/button.type";
 import { GameButton } from "@/components/GameButton";
 import { checkInBound } from "@/utils/checkInBound";
 import { useControl } from "@/hooks/control.hook";
+import MaterialIcon from "@expo/vector-icons/MaterialIcons";
 
 const checkButtonBound = (touch: TouchData, button: ButtonData): boolean => {
   return checkInBound(
@@ -27,6 +28,7 @@ export const GameScreen = () => {
   const webviewRef = useRef<WebView>(null);
 
   const [buttonState, setButtonState] = useState<Map<string, ButtonState>>(new Map());
+  const [buttonsVisible, setButtonsVisible] = useState<boolean>(true);
 
   const gesture = useManualGesture({
     onTouchesDown: (e) => {
@@ -192,14 +194,32 @@ export const GameScreen = () => {
           uri: "https://tetr.io"
         }}
       />
+      <View
+        className="w-full h-full bg-transparent absolute flex items-center pt-2"
+        pointerEvents="box-none"
+      >
+        <TouchableOpacity
+          className="bg-slate-400 items-center justify-center"
+          style={{
+            width: 40,
+            height: 40,
+            opacity: 0.7
+          }}
+          onPress={() => setButtonsVisible(prev => !prev)}
+        >
+          <MaterialIcon name="visibility" size={20}/>
+        </TouchableOpacity>
+      </View>
       {
-        buttons.map( button =>
-          <GameButton 
-            key={button.id}
-            buttonData={button}
-            pressed={buttonState.get(button.id)?.type !== "Off"}
-            webview={webviewRef}
-          />
+        buttonsVisible && (
+          buttons.map( button =>
+            <GameButton 
+              key={button.id}
+              buttonData={button}
+              pressed={buttonState.get(button.id)?.type !== "Off"}
+              webview={webviewRef}
+            />
+          )
         )
       }
     </GestureDetector>

@@ -4,12 +4,13 @@ import { COLOR_NAME_TO_CLASS, COLOR_NAME_TO_HEX } from "@/constants/color.consta
 import { CONTROLS, CONTROLS_ELEMENT, DEFAULT_CONTROLS } from "@/constants/controls.constant";
 import { useControl } from "@/hooks/control.hook";
 import { Fragment, useEffect, useState } from "react";
-import { Button, View, Alert, ToastAndroid, Text } from "react-native"
+import { Button, View, Alert, ToastAndroid, Text, TouchableOpacity } from "react-native"
 import { checkButtonBound } from "@/utils/checkInBound";
 import { ButtonData } from "@/types/button.type";
 import { TailwindColorName } from "@/types/color.type";
 import Slider from "@react-native-community/slider"
 import { withUniwind } from "uniwind";
+import { Checkbox } from "expo-checkbox";
 
 const generateId = () => Math.random().toString(36).substring(2, 9);
 const StyledPicker = withUniwind(Picker);
@@ -236,6 +237,32 @@ export const ButtonConfigScreen = () => {
                     />
                   </View>
                 </View>
+                <TouchableOpacity
+                  className="flex flex-row ml-2 gap-0.5"
+                  onPress={() => setCurrentButtons(prev => {
+                    const temp = prev.find(btn => btn.id === modifiedButtonId);
+                    if (temp === undefined) {
+                      return prev;
+                    }
+                    temp.mode = temp.mode === "TAP" ? "SLIDE" :  "TAP";
+                    return [...prev];
+                  })}
+                >
+                  <Checkbox 
+                    value={currentButtons?.find(btn => btn.id === modifiedButtonId)?.mode === "TAP"}
+                    onValueChange={value => setCurrentButtons(prev => {
+                      const temp = prev.find(btn => btn.id === modifiedButtonId);
+                      if (temp === undefined) {
+                        return prev;
+                      }
+                      temp.mode = value ? "TAP" : "SLIDE"
+                      return [...prev];
+                    })}
+                  />
+                  <Text>
+                    Tap Trigger
+                  </Text>
+                </TouchableOpacity>
               </Fragment>
             )
           }

@@ -6,6 +6,7 @@ import * as DevClient from "expo-dev-client";
 import { StyleSheet, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { NavigationContainer } from "@react-navigation/native";
 
 import { HomeScreen } from './screens/HomeScreen/HomeScreen';
 import { useEffect, useState } from 'react';
@@ -15,11 +16,13 @@ import { useScreen, SCREEN } from './hooks/screen.hook';
 import './global.css'
 import { GameScreen } from './screens/GameScreen/GameScreen';
 import { ButtonConfigScreen } from './screens/ButtonConfigScreen/ButtonConfigScreen';
+import { ConfigScreen } from './screens/ConfigScreen/ConfigScreen';
 
 export type RootStackParamList = {
   home: undefined;
   game: undefined;
   buttonConfig: undefined;
+  config: undefined;
 }
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -56,18 +59,21 @@ export default function App() {
   }, [])
 
   return (
-    <GestureHandlerRootView>
-      <View
-        className="w-screen h-screen"
-      >
-        <Stack.Navigator>
-          <Stack.Screen name="home" component={HomeScreen} />
-          <Stack.Screen name="game" component={GameScreen} />
-          <Stack.Screen name="buttonConfig" component={ButtonConfigScreen} />
-        </Stack.Navigator>
-        <StatusBar hidden />
-      </View>
-    </GestureHandlerRootView>
+    <NavigationContainer>
+      <GestureHandlerRootView>
+        <View
+          className="w-screen h-screen"
+        >
+          <Stack.Navigator>
+            <Stack.Screen name="home" component={HomeScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="game" component={GameScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="buttonConfig" component={ButtonConfigScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="config" component={ConfigScreen} options={{ headerShown: false }} />
+          </Stack.Navigator>
+          <StatusBar hidden />
+        </View>
+      </GestureHandlerRootView>
+    </NavigationContainer>
   );
 }
 
