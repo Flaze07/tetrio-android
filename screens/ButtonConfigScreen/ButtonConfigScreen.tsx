@@ -14,7 +14,7 @@ import { withUniwind } from "uniwind";
 const generateId = () => Math.random().toString(36).substring(2, 9);
 const StyledPicker = withUniwind(Picker);
 
-export const ButtonConfigScren = () => {
+export const ButtonConfigScreen = () => {
 
   const {
     buttons, 
