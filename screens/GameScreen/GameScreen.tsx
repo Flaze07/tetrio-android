@@ -25,6 +25,18 @@ export const GameScreen = () => {
     buttons
   } = useControl();
 
+  const removeAdJS = `
+    function A() {
+      const div = document.querySelector(".fs-sticky-footer");
+      div?.remove();
+
+      const div2 = document.querySelector("#fs-sticky-footer");
+      div2?.remove();
+    }
+    A();
+    true;
+  `
+
   const webviewRef = useRef<WebView>(null);
 
   const [buttonState, setButtonState] = useState<Map<string, ButtonState>>(new Map());
@@ -184,6 +196,12 @@ export const GameScreen = () => {
       pressedMap.set(elem.id, { type: "Off" });
     })
     setButtonState(pressedMap);
+
+    const interval = setInterval(() => {
+      webviewRef?.current?.injectJavaScript(removeAdJS);
+    });
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
