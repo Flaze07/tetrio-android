@@ -4,13 +4,14 @@ import { COLOR_NAME_TO_CLASS, COLOR_NAME_TO_HEX } from "@/constants/color.consta
 import { CONTROLS, CONTROLS_ELEMENT, DEFAULT_CONTROLS } from "@/constants/controls.constant";
 import { useControl } from "@/hooks/control.hook";
 import { Fragment, useEffect, useState } from "react";
-import { Button, View, Alert, ToastAndroid, Text, TouchableOpacity } from "react-native"
+import { Button, View, Alert, ToastAndroid, Text, TouchableOpacity, Modal, TextInput } from "react-native"
 import { checkButtonBound } from "@/utils/checkInBound";
 import { ButtonData } from "@/types/button.type";
 import { TailwindColorName } from "@/types/color.type";
 import Slider from "@react-native-community/slider"
 import { withUniwind } from "uniwind";
 import { Checkbox } from "expo-checkbox";
+import * as Clipboard from "expo-clipboard"
 
 const generateId = () => Math.random().toString(36).substring(2, 9);
 const StyledPicker = withUniwind(Picker);
@@ -26,6 +27,8 @@ export const ButtonConfigScreen = () => {
   const [modifiedButtonId, setModifiedButtonId] = useState<string>("");
   const [currentButtons, setCurrentButtons] = useState<ButtonData[]>([]);
   const [offset, setOffset] = useState<[number, number]>([-1, -1]);
+  const [showImportModal, setShowImportModal] = useState<boolean>(false);
+  const [importButtonConfig, setImportButtonConfig] = useState<string>("");
 
   const gesture = useManualGesture({
     onTouchesUp: (e) => {
@@ -278,7 +281,75 @@ export const ButtonConfigScreen = () => {
             }}
           />
         </View>
+        <View
+          className="flex-row"
+        >
+          <Button 
+            title="Export"
+            onPress={async () => {
+              Clipboard.setStringAsync(JSON.stringify(currentButtons));
+              ToastAndroid.show("Config copied to clipboard", ToastAndroid.SHORT);
+            }}
+          />
+        </View>
+        <View
+          className="flex-row"
+        >
+          <Button 
+            title="import"
+            onPress={async () => {
+              setShowImportModal(true);
+            }}
+          />
+        </View>
       </View>
+      <Modal
+        visible={showImportModal}
+        transparent
+        statusBarTranslucent
+        navigationBarTranslucent
+      >
+        <View
+          className="h-full flex-col bg-slate-600 p-2 px-4 items-start"
+        >
+          <View
+            className="w-full items-center"
+          >
+            <Text
+              className="text-xl font-bold"
+            >
+              IMPORT BUTTON CONFIG
+            </Text>
+          </View>
+          <View
+            className="w-full flex-1"
+          >
+            <TextInput 
+              multiline
+              className="flex-1 text-black bg-white"
+              textAlignVertical="top"
+              value={importButtonConfig}
+              onChangeText={text => setImportButtonConfig(text)}
+            />
+          </View>
+          <View
+            className="flex flex-row gap-3 justify-center w-full mt-4 mb-4"
+          >
+            <Button 
+              title="Cancel"
+              color="red"
+              onPress={() => setShowImportModal(false)}
+            />
+            <Button 
+              title="Submit"
+              onPress={() => {
+                setShowImportModal(false);
+                setCurrentButtons(JSON.parse(importButtonConfig));
+              }}
+            />
+          </View>
+        </View>
+      </Modal>
       {currentButtons.map(button =>
           <View
           key={button.id}

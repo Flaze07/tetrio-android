@@ -29,7 +29,6 @@ export const HomeScreen = () => {
 
     if (response.url !== currentVersionUrl) {
       setHasUpdate(true);
-      console.log("Update available!");
     }
   }
 
