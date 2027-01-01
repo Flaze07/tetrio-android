@@ -4,7 +4,6 @@
   "main": "index.ts",
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
-    "@react-native-community/checkbox": "^0.6.0",
     "@react-native-community/slider": "5.2.1",
     "@react-native-picker/picker": "2.11.4",
     "@react-navigation/native": "^7.5.5",
