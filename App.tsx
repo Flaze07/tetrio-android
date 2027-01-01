@@ -1,7 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import * as ScreenOrientation  from "expo-screen-orientation";
 import * as NavigationBar from "expo-navigation-bar";
-import * as DevClient from "expo-dev-client";
 
 import { StyleSheet, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -35,7 +34,12 @@ export default function App() {
 
   const [barVisibility, setBarVisibility] = useState<NavigationBar.NavigationBarVisibility>();
 
-  DevClient.setToolsButtonVisible(false);
+  useEffect(() => {
+    if (__DEV__) {
+      const DevClient = require("expo-dev-client") as typeof import("expo-dev-client");
+      DevClient.setToolsButtonVisible(false);
+    }
+  }, []);
 
   useEffect(() => {
     (async () => {
